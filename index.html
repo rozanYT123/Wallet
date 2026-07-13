@@ -966,37 +966,13 @@
         .scan-overlay.open {
             display: flex;
         }
-        .scan-video-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 430px;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #000;
-        }
-        .scan-video-wrapper video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .scan-overlay-content {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-        }
         .scan-frame {
             width: 280px;
             height: 280px;
-            border: 2px solid rgba(37, 99, 235, 0.6);
+            border: 2px solid #2563eb;
             border-radius: 20px;
             position: relative;
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(37, 99, 235, 0.05);
             box-shadow: 0 0 60px rgba(37, 99, 235, 0.1);
         }
         .scan-frame .corner {
@@ -1027,20 +1003,17 @@
             100% { top: 10%; opacity: 1; }
         }
         .scan-status {
-            position: absolute;
-            bottom: 120px;
             color: #8b8d97;
             font-size: 14px;
+            margin-top: 30px;
             text-align: center;
-            pointer-events: none;
         }
         .scan-status .highlight {
             color: #2563eb;
             font-weight: 600;
         }
         .scan-close {
-            position: absolute;
-            bottom: 40px;
+            margin-top: 30px;
             padding: 14px 40px;
             border-radius: 30px;
             background: #1f2128;
@@ -1051,18 +1024,15 @@
             cursor: pointer;
             font-family: inherit;
             transition: all 0.2s;
-            pointer-events: all;
-            z-index: 10;
         }
         .scan-close:active {
             transform: scale(0.95);
             background: #2a2d36;
         }
         .scan-result {
-            position: absolute;
-            bottom: 190px;
+            margin-top: 20px;
             padding: 16px 24px;
-            background: rgba(26, 29, 38, 0.9);
+            background: #1a1d26;
             border-radius: 14px;
             border: 1px solid #2a2d36;
             max-width: 340px;
@@ -1071,8 +1041,6 @@
             font-size: 14px;
             color: #8b8d97;
             display: none;
-            pointer-events: none;
-            backdrop-filter: blur(10px);
         }
         .scan-result .addr {
             color: #fff;
@@ -1084,123 +1052,6 @@
         .scan-result .label {
             color: #22c55e;
             font-weight: 600;
-        }
-        .scan-permission {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.9);
-            padding: 30px;
-            pointer-events: all;
-        }
-        .scan-permission .icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-        }
-        .scan-permission .title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        .scan-permission .desc {
-            font-size: 14px;
-            color: #8b8d97;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .scan-permission .btn {
-            padding: 14px 40px;
-            border-radius: 30px;
-            background: #2563eb;
-            border: none;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.2s;
-            pointer-events: all;
-        }
-        .scan-permission .btn:active {
-            transform: scale(0.95);
-            opacity: 0.8;
-        }
-        .scan-permission .btn.secondary {
-            background: #1f2128;
-            margin-top: 8px;
-        }
-        .scan-loading {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.8);
-            pointer-events: none;
-        }
-        .scan-loading .spinner {
-            width: 40px;
-            height: 40px;
-            border: 3px solid #1f2128;
-            border-top-color: #2563eb;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin-bottom: 12px;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        .scan-loading .text {
-            color: #8b8d97;
-            font-size: 14px;
-        }
-        .scan-error {
-            position: absolute;
-            inset: 0;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.9);
-            padding: 30px;
-            pointer-events: all;
-        }
-        .scan-error .icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-        }
-        .scan-error .title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #ef4444;
-            margin-bottom: 8px;
-        }
-        .scan-error .desc {
-            font-size: 14px;
-            color: #8b8d97;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .scan-error .btn {
-            padding: 14px 40px;
-            border-radius: 30px;
-            background: #1f2128;
-            border: 1px solid #2a2d36;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.2s;
-            pointer-events: all;
-        }
-        .scan-error .btn:active {
-            transform: scale(0.95);
-            background: #2a2d36;
         }
     </style>
 </head>
@@ -1442,51 +1293,21 @@
 
     <!-- SCAN MODAL -->
     <div class="scan-overlay" id="scanOverlay">
-        <div class="scan-video-wrapper" id="scanVideoWrapper">
-            <video id="scanVideo" autoplay playsinline></video>
-            
-            <!-- Permission Request -->
-            <div class="scan-permission" id="scanPermission">
-                <div class="icon">📷</div>
-                <div class="title">Camera Access Required</div>
-                <div class="desc">Allow access to your camera to scan QR codes</div>
-                <button class="btn" id="scanAllowBtn">Allow Camera</button>
-                <button class="btn secondary" id="scanCancelBtn">Cancel</button>
-            </div>
-
-            <!-- Loading -->
-            <div class="scan-loading" id="scanLoading" style="display:none;">
-                <div class="spinner"></div>
-                <div class="text">Starting camera...</div>
-            </div>
-
-            <!-- Error -->
-            <div class="scan-error" id="scanError">
-                <div class="icon">❌</div>
-                <div class="title">Camera Error</div>
-                <div class="desc" id="scanErrorText">Could not access camera</div>
-                <button class="btn" id="scanRetryBtn">Try Again</button>
-            </div>
-
-            <!-- Overlay Content -->
-            <div class="scan-overlay-content">
-                <div class="scan-frame">
-                    <div class="corner tl"></div>
-                    <div class="corner tr"></div>
-                    <div class="corner bl"></div>
-                    <div class="corner br"></div>
-                    <div class="scan-line"></div>
-                </div>
-                <div class="scan-status" id="scanStatus">
-                    <span class="highlight">●</span> Scan QR code
-                </div>
-                <div class="scan-result" id="scanResult">
-                    <div class="label">✓ QR Code detected</div>
-                    <div class="addr" id="scannedAddress">0x742d35Cc6634C0532925a3b844Bc454e4438f44e</div>
-                </div>
-                <button class="scan-close" id="scanCloseBtn">Close Scanner</button>
-            </div>
+        <div class="scan-frame">
+            <div class="corner tl"></div>
+            <div class="corner tr"></div>
+            <div class="corner bl"></div>
+            <div class="corner br"></div>
+            <div class="scan-line"></div>
         </div>
+        <div class="scan-status" id="scanStatus">
+            <span class="highlight">●</span> Scanning QR code...
+        </div>
+        <div class="scan-result" id="scanResult">
+            <div class="label">✓ QR Code detected</div>
+            <div class="addr" id="scannedAddress">0x742d35Cc6634C0532925a3b844Bc454e4438f44e</div>
+        </div>
+        <button class="scan-close" id="scanCloseBtn">Close Scanner</button>
     </div>
 
     <div class="toast-container" id="toastContainer"></div>
@@ -1513,7 +1334,6 @@
         let isHidden = false;
         let pendingProfile = null;
         let scanTimer = null;
-        let cameraStream = null;
 
         function saveAll() {
             localStorage.setItem('wallet_balances', JSON.stringify(balances));
@@ -1699,83 +1519,29 @@
         function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
 
         // Scan functions
-        async function startCamera() {
-            const video = document.getElementById('scanVideo');
-            const loading = document.getElementById('scanLoading');
-            const permission = document.getElementById('scanPermission');
-            const error = document.getElementById('scanError');
-            
-            loading.style.display = 'flex';
-            permission.style.display = 'none';
-            error.style.display = 'none';
-
-            try {
-                if (cameraStream) {
-                    cameraStream.getTracks().forEach(track => track.stop());
-                }
-                
-                const stream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }
-                });
-                
-                cameraStream = stream;
-                video.srcObject = stream;
-                await video.play();
-                
-                loading.style.display = 'none';
-                document.getElementById('scanStatus').innerHTML = '<span class="highlight">●</span> Scan QR code';
-                
-                // Start detection simulation
-                startScanDetection();
-            } catch (err) {
-                console.error('Camera error:', err);
-                loading.style.display = 'none';
-                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-                    document.getElementById('scanErrorText').textContent = 'Camera access was denied. Please allow camera access in your browser settings.';
-                } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-                    document.getElementById('scanErrorText').textContent = 'No camera found on this device.';
-                } else {
-                    document.getElementById('scanErrorText').textContent = err.message || 'Could not access camera.';
-                }
-                error.style.display = 'flex';
-            }
-        }
-
-        function startScanDetection() {
-            if (scanTimer) clearTimeout(scanTimer);
-            
-            // Simulate QR detection after 3-5 seconds
-            const delay = 3000 + Math.random() * 2000;
-            scanTimer = setTimeout(() => {
-                const result = document.getElementById('scanResult');
-                const addr = '0x' + Array.from({length: 40}, () => Math.floor(Math.random() * 16).toString(16)).join('');
-                document.getElementById('scannedAddress').textContent = addr;
-                result.style.display = 'block';
-                document.getElementById('scanStatus').innerHTML = '<span class="highlight">●</span> QR Code detected!';
-                showToast('✅ QR Code scanned successfully!');
-                
-                // Auto-close after 2.5 seconds
-                scanTimer = setTimeout(() => {
-                    closeScanner();
-                }, 2500);
-            }, delay);
-        }
-
         function openScanner() {
             const overlay = document.getElementById('scanOverlay');
             overlay.classList.add('open');
-            document.getElementById('scanResult').style.display = 'none';
-            document.getElementById('scanStatus').innerHTML = '<span class="highlight">●</span> Scan QR code';
-            document.getElementById('scanPermission').style.display = 'flex';
-            document.getElementById('scanLoading').style.display = 'none';
-            document.getElementById('scanError').style.display = 'none';
+            const status = document.getElementById('scanStatus');
+            const result = document.getElementById('scanResult');
+            result.style.display = 'none';
+            status.innerHTML = '<span class="highlight">●</span> Scanning QR code...';
             
-            // Reset video
-            const video = document.getElementById('scanVideo');
-            if (video.srcObject) {
-                video.srcObject.getTracks().forEach(track => track.stop());
-                video.srcObject = null;
-            }
+            // Start scanning animation
+            if (scanTimer) clearTimeout(scanTimer);
+            scanTimer = setTimeout(() => {
+                status.innerHTML = '<span class="highlight">●</span> Found QR code!';
+                result.style.display = 'block';
+                // Generate random Ethereum address
+                const addr = '0x' + Array.from({length: 40}, () => Math.floor(Math.random() * 16).toString(16)).join('');
+                document.getElementById('scannedAddress').textContent = addr;
+                showToast('QR Code scanned successfully!');
+                
+                // Auto-close after 3 seconds
+                scanTimer = setTimeout(() => {
+                    closeScanner();
+                }, 3000);
+            }, 2500);
         }
 
         function closeScanner() {
@@ -1785,13 +1551,9 @@
                 clearTimeout(scanTimer);
                 scanTimer = null;
             }
-            if (cameraStream) {
-                cameraStream.getTracks().forEach(track => track.stop());
-                cameraStream = null;
-            }
-            const video = document.getElementById('scanVideo');
-            video.srcObject = null;
+            // Reset scan state
             document.getElementById('scanResult').style.display = 'none';
+            document.getElementById('scanStatus').innerHTML = '<span class="highlight">●</span> Scanning QR code...';
         }
 
         // Code modal functions
@@ -1865,14 +1627,9 @@
 
         // Scan events
         document.getElementById('scanBtn').addEventListener('click', openScanner);
-        document.getElementById('scanAllowBtn').addEventListener('click', startCamera);
-        document.getElementById('scanCancelBtn').addEventListener('click', closeScanner);
         document.getElementById('scanCloseBtn').addEventListener('click', closeScanner);
-        document.getElementById('scanRetryBtn').addEventListener('click', startCamera);
         document.getElementById('scanOverlay').addEventListener('click', function(e) {
-            if (e.target === this || e.target === document.getElementById('scanVideoWrapper')) {
-                closeScanner();
-            }
+            if (e.target === this) closeScanner();
         });
 
         // Events
