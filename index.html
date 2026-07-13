@@ -370,10 +370,13 @@
             justify-content: center;
             flex-shrink: 0;
             overflow: hidden;
+            background: #1a1d26;
         }
-        .token-icon-wrap svg {
+        .token-icon-wrap img {
             width: 40px;
             height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
         }
         .token-info {
             display: flex;
@@ -1074,7 +1077,7 @@
         </button>
     </div>
 
-    <!-- MODAL: Add balance (only via balance card click) -->
+    <!-- MODAL: Add balance -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal">
             <div class="modal-handle"></div>
@@ -1098,25 +1101,22 @@
         const SYMBOLS = ['BTC', 'ETH', 'USDT', 'USDC', 'SOL', 'TON'];
         const PRECISION = { BTC: 6, ETH: 4, USDT: 2, USDC: 2, SOL: 2, TON: 2 };
         const DISTRIBUTION = { BTC: 0.30, ETH: 0.25, USDT: 0.20, USDC: 0.10, SOL: 0.10, TON: 0.05 };
-        const ICONS = {
-            BTC: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#F7931A"/><path d="M26.5 17.5c0 2.8-2 4.2-4.5 4.6v-9.2c2.5.4 4.5 1.8 4.5 4.6zm-6.5-5.6V10h2.5v1.8c1 .1 2 .4 3 .8l-.7 2.5c-.7-.4-1.5-.6-2.3-.7v5.8c1.8.5 4 1.5 4 4.2 0 3-2.5 4.6-5.5 4.8V31H18v-1.8c-1.2-.1-2.4-.4-3.5-.9l.8-2.5c.8.4 1.7.7 2.7.8v-6c-2-.5-4.3-1.6-4.3-4.4 0-2.8 2.3-4.3 5.3-4.6z" fill="#fff"/></svg>`,
-            ETH: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#627EEA"/><path d="M19.8 6l-.5 1.7v17.8l.5.5 9-5.3L19.8 6z" fill="#C0CBF6"/><path d="M19.8 6L10.8 20.7l9 5.3V6z" fill="#fff"/><path d="M19.8 27.5l-.1.1v6.9l.1.3 9-12.6-9 5.3z" fill="#C0CBF6"/><path d="M19.8 34.8V27.5l-9-5.3 9 12.6z" fill="#fff"/><path d="M19.8 26l9-5.3-9-4v9.3z" fill="#8198EE"/><path d="M10.8 20.7l9 5.3v-9.3l-9 4z" fill="#C0CBF6"/></svg>`,
-            USDT: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#26A17B"/><path d="M21.5 10.5V14l6 2.7-6-6.2z" fill="#fff" opacity="0.8"/><path d="M21.5 14v5.3l6-3.3-6-2z" fill="#fff" opacity="0.6"/><path d="M21.5 19.3V25l6-4-6-1.7z" fill="#fff" opacity="0.8"/><path d="M21.5 25v5.5l6-8.5-6 3z" fill="#fff"/><path d="M18.5 10.5V14l-6 2.7 6-6.2z" fill="#fff" opacity="0.8"/><path d="M18.5 14v5.3l-6-3.3 6-2z" fill="#fff" opacity="0.6"/><path d="M18.5 19.3V25l-6-4 6-1.7z" fill="#fff" opacity="0.8"/><path d="M18.5 25v5.5l-6-8.5 6 3z" fill="#fff"/><circle cx="20" cy="16" r="3.5" fill="#fff"/></svg>`,
-            USDC: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#2775CA"/><path d="M27 13c0-2.5-3-4.5-7-4.5S13 10.5 13 13c0 2 1.5 3.5 5 4v4c-3.5-.5-5-2-5-4H10c0 3 2.5 5.5 8 6.5v4.5h4v-4.5c5.5-1 8-3.5 8-6.5h-3c0 2-1.5 3.5-5 4v-4c3.5-.5 5-2 5-4z" fill="#fff"/></svg>`,
-            SOL: `<svg viewBox="0 0 40 40"><defs><linearGradient id="solG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9945FF"/><stop offset="100%" stop-color="#14F195"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="#000"/><circle cx="20" cy="20" r="18" fill="url(#solG)" opacity="0.3"/><path d="M12.5 25.5h10.5l-2.5-2.5H10l2.5 2.5z" fill="url(#solG)"/><path d="M12.5 17h10.5l-2.5-2.5H10l2.5 2.5z" fill="url(#solG)" opacity="0.7"/><path d="M25.5 21.3H15l2.5 2.5h10.5l-2.5-2.5z" fill="url(#solG)" opacity="0.5"/></svg>`,
-            TON: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0088CC"/><path d="M20 8C13.4 8 8 13.4 8 20s5.4 12 12 12 12-5.4 12-12S26.6 8 20 8zm-4 17.5V14.5L28 20l-12 5.5z" fill="#fff"/></svg>`
-        };
         const NAMES = { BTC: 'Bitcoin', ETH: 'Ethereum', USDT: 'Tether', USDC: 'USD Coin', SOL: 'Solana', TON: 'Toncoin' };
 
-        // Default empty state
+        // Официальные логотипы криптовалют с CDN
+        const ICON_URLS = {
+            BTC: 'https://cryptologos.cc/logos/bitcoin-btc-logo.png',
+            ETH: 'https://cryptologos.cc/logos/ethereum-eth-logo.png',
+            USDT: 'https://cryptologos.cc/logos/tether-usdt-logo.png',
+            USDC: 'https://cryptologos.cc/logos/usd-coin-usdc-logo.png',
+            SOL: 'https://cryptologos.cc/logos/solana-sol-logo.png',
+            TON: 'https://cryptologos.cc/logos/toncoin-ton-logo.png'
+        };
+
         let balances = JSON.parse(localStorage.getItem('wallet_balances')) || { BTC: 0, ETH: 0, USDT: 0, USDC: 0, SOL: 0, TON: 0 };
         let transactions = JSON.parse(localStorage.getItem('wallet_tx')) || [];
         let profile = JSON.parse(localStorage.getItem('wallet_profile')) || { name: 'User', username: '@user', avatar: '' };
         let isHidden = false;
-
-        // SVG user icon
-        const USER_ICON_SVG =
-            `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`;
 
         function saveAll() {
             localStorage.setItem('wallet_balances', JSON.stringify(balances));
@@ -1143,9 +1143,20 @@
                 const ch = ['+2.4%', '-1.2%', '+0.01%', '+0.01%', '+5.8%', '+3.1%'][idx];
                 const cl = ['up', 'down', 'up', 'up', 'up', 'up'][idx];
                 return `<div class="token-item" data-symbol="${sym}">
-                    <div class="token-left"><div class="token-icon-wrap">${ICONS[sym]}</div>
-                    <div class="token-info"><span class="token-name">${NAMES[sym]}</span><span class="token-symbol">${sym}</span></div></div>
-                    <div class="token-right"><span class="token-amount">${amt.toFixed(PRECISION[sym]>=4?PRECISION[sym]:2)}</span><span class="token-usd">$${usd.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span><span class="token-change ${cl}">${ch}</span></div>
+                    <div class="token-left">
+                        <div class="token-icon-wrap">
+                            <img src="${ICON_URLS[sym]}" alt="${sym}" onerror="this.parentElement.innerHTML='<svg viewBox=\'0 0 40 40\'><circle cx=\'20\' cy=\'20\' r=\'20\' fill=\'#333\'/><text x=\'20\' y=\'26\' text-anchor=\'middle\' fill=\'#fff\' font-size=\'16\' font-weight=\'700\'>${sym.slice(0,2)}</text></svg>'">
+                        </div>
+                        <div class="token-info">
+                            <span class="token-name">${NAMES[sym]}</span>
+                            <span class="token-symbol">${sym}</span>
+                        </div>
+                    </div>
+                    <div class="token-right">
+                        <span class="token-amount">${amt.toFixed(PRECISION[sym]>=4?PRECISION[sym]:2)}</span>
+                        <span class="token-usd">$${usd.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
+                        <span class="token-change ${cl}">${ch}</span>
+                    </div>
                 </div>`;
             }).join('');
         }
@@ -1156,13 +1167,10 @@
                 el.style.backgroundImage = `url(${avatarUrl})`;
                 el.style.background = `url(${avatarUrl}) center/cover no-repeat, #1f2128`;
                 if (iconEl) iconEl.style.display = 'none';
-                el.querySelector('svg') && (el.querySelector('svg').style.display = 'none');
             } else {
                 el.style.backgroundImage = '';
                 el.style.background = '#1f2128';
                 if (iconEl) iconEl.style.display = '';
-                const svg = el.querySelector('svg');
-                if (svg) svg.style.display = '';
             }
         }
 
@@ -1170,7 +1178,6 @@
             updateAvatarDisplay(document.getElementById('profileAvatar'), profile.avatar, 'profileAvatarIcon');
             updateAvatarDisplay(document.getElementById('editAvatar'), profile.avatar, 'editAvatarIcon');
             updateAvatarDisplay(document.getElementById('avatarBtn'), profile.avatar, null);
-
             document.getElementById('profileName').textContent = profile.name;
             document.getElementById('profileUsername').textContent = profile.username;
             document.getElementById('editName').value = profile.name;
@@ -1268,43 +1275,33 @@
         }
 
         function hideAllPages() { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); }
-
         function showPage(id) { hideAllPages();
             document.getElementById(id).classList.add('active'); }
-
         function setActiveNav(id) { document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             document.getElementById(id).classList.add('active'); }
-
         function goHome() { showPage('homePage');
             setActiveNav('navHome');
             renderAll(); }
-
         function goProfile() { showPage('profilePage');
             setActiveNav('navProfile');
             renderProfile(); }
-
         function goHistory() { showPage('historyPage');
             setActiveNav('navHistory');
             renderHistory(); }
-
         function goSend() { showPage('sendPage');
             renderSendTokenSelect(); }
-
         function goBuy() { showPage('buyPage');
             setActiveNav('');
             document.getElementById('buyAmount').value = '';
             document.getElementById('buySummary').style.display = 'none'; }
-
         function goEditProfile() { showPage('editProfilePage');
             renderProfile(); }
-
         function openModal() { document.getElementById('modalInput').value = '';
             document.getElementById('modalOverlay').classList.add('open');
             setTimeout(() => document.getElementById('modalInput').focus(), 350); }
-
         function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
 
-        // ==================== EVENTS ====================
+        // Events
         document.getElementById('balanceCard').addEventListener('click', e => { if (!e.target.closest('#eyeBtn')) openModal(); });
         document.getElementById('eyeBtn').addEventListener('click', e => { e.stopPropagation();
             isHidden = !isHidden;
@@ -1312,7 +1309,6 @@
                 bl = document.getElementById('btcLine');
             isHidden ? (bm.classList.add('blurred'), bl.classList.add('blurred')) : (bm.classList.remove('blurred'), bl
                 .classList.remove('blurred')); });
-
         document.getElementById('modalConfirm').addEventListener('click', () => { const v = parseFloat(document
                 .getElementById('modalInput').value); if (v && v > 0) { addMoney(v);
                 showToast('+$' + v.toLocaleString('en-US'));
