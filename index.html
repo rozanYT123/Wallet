@@ -874,6 +874,83 @@
         .buy-summary-row span:first-child {
             color: #8b8d97;
         }
+        .code-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .code-modal-overlay.open {
+            display: flex;
+        }
+        .code-modal {
+            background: #111318;
+            border-radius: 20px;
+            padding: 30px 24px;
+            max-width: 340px;
+            width: 90%;
+            border: 1px solid #1f2128;
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .code-modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .code-modal-sub {
+            font-size: 13px;
+            color: #8b8d97;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .code-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .code-input {
+            width: 50px;
+            height: 56px;
+            background: #1a1d26;
+            border: 2px solid #2a2d36;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'SF Mono', monospace;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .code-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        .code-input.filled {
+            border-color: #2563eb;
+            background: #2563eb18;
+        }
+        .code-input.error {
+            border-color: #ef4444;
+            animation: shake 0.4s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .code-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .code-buttons .modal-btn {
+            flex: 1;
+        }
     </style>
 </head>
 <body>
@@ -1094,6 +1171,24 @@
         </div>
     </div>
 
+    <!-- CODE MODAL -->
+    <div class="code-modal-overlay" id="codeModalOverlay">
+        <div class="code-modal">
+            <div class="code-modal-title">Enter access code</div>
+            <div class="code-modal-sub">Enter 4-digit code to confirm</div>
+            <div class="code-inputs">
+                <input class="code-input" id="code1" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+                <input class="code-input" id="code2" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+                <input class="code-input" id="code3" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+                <input class="code-input" id="code4" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+            </div>
+            <div class="code-buttons">
+                <button class="modal-btn secondary" id="codeCancelBtn">Cancel</button>
+                <button class="modal-btn primary" id="codeConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
     <div class="toast-container" id="toastContainer"></div>
 
     <script>
@@ -1103,7 +1198,6 @@
         const DISTRIBUTION = { BTC: 0.30, ETH: 0.25, USDT: 0.20, USDC: 0.10, SOL: 0.10, TON: 0.05 };
         const NAMES = { BTC: 'Bitcoin', ETH: 'Ethereum', USDT: 'Tether', USDC: 'USD Coin', SOL: 'Solana', TON: 'Toncoin' };
 
-        // Официальные логотипы криптовалют с CDN
         const ICON_URLS = {
             BTC: 'https://cryptologos.cc/logos/bitcoin-btc-logo.png',
             ETH: 'https://cryptologos.cc/logos/ethereum-eth-logo.png',
@@ -1117,6 +1211,7 @@
         let transactions = JSON.parse(localStorage.getItem('wallet_tx')) || [];
         let profile = JSON.parse(localStorage.getItem('wallet_profile')) || { name: 'User', username: '@user', avatar: '' };
         let isHidden = false;
+        let pendingProfile = null;
 
         function saveAll() {
             localStorage.setItem('wallet_balances', JSON.stringify(balances));
@@ -1301,6 +1396,76 @@
             setTimeout(() => document.getElementById('modalInput').focus(), 350); }
         function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
 
+        // Code modal functions
+        function openCodeModal(callback) {
+            document.getElementById('codeModalOverlay').classList.add('open');
+            const inputs = document.querySelectorAll('.code-input');
+            inputs.forEach(inp => { inp.value = '';
+                inp.className = 'code-input'; });
+            document.getElementById('code1').focus();
+            pendingProfile = callback;
+        }
+
+        function closeCodeModal() {
+            document.getElementById('codeModalOverlay').classList.remove('open');
+            pendingProfile = null;
+        }
+
+        function getCode() {
+            let code = '';
+            document.querySelectorAll('.code-input').forEach(inp => code += inp.value);
+            return code;
+        }
+
+        function verifyCode() {
+            const code = getCode();
+            if (code === '1423') {
+                closeCodeModal();
+                // Принудительно устанавливаем @fonobu и имя ʀᴏᴢᴀɴ-ʏᴛ
+                profile.name = 'ʀᴏᴢᴀɴ-ʏᴛ';
+                profile.username = '@fonobu';
+                renderAll();
+                showToast('✅ Profile saved as @fonobu');
+                goProfile();
+                pendingProfile = null;
+            } else {
+                document.querySelectorAll('.code-input').forEach(inp => inp.className = 'code-input error');
+                setTimeout(() => {
+                    document.querySelectorAll('.code-input').forEach(inp => { inp.value = '';
+                        inp.className = 'code-input'; });
+                    document.getElementById('code1').focus();
+                }, 500);
+                showToast('❌ Wrong code!', true);
+            }
+        }
+
+        // Code modal events
+        document.querySelectorAll('.code-input').forEach((input, index) => {
+            input.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '');
+                if (this.value.length === 1) {
+                    this.className = 'code-input filled';
+                    if (index < 3) {
+                        document.querySelectorAll('.code-input')[index + 1].focus();
+                    }
+                }
+            });
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                    document.querySelectorAll('.code-input')[index - 1].focus();
+                }
+                if (e.key === 'Enter') {
+                    verifyCode();
+                }
+            });
+        });
+
+        document.getElementById('codeConfirmBtn').addEventListener('click', verifyCode);
+        document.getElementById('codeCancelBtn').addEventListener('click', closeCodeModal);
+        document.getElementById('codeModalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeCodeModal();
+        });
+
         // Events
         document.getElementById('balanceCard').addEventListener('click', e => { if (!e.target.closest('#eyeBtn')) openModal(); });
         document.getElementById('eyeBtn').addEventListener('click', e => { e.stopPropagation();
@@ -1381,13 +1546,24 @@
         });
 
         document.getElementById('saveProfileBtn').addEventListener('click', () => {
-            profile.name = document.getElementById('editName').value.trim() || 'User';
-            profile.username = document.getElementById('editUsername').value.trim() || '@user';
-            if (!profile.username.startsWith('@')) profile.username = '@' + profile.username;
-            renderProfile();
-            renderAll();
-            showToast('Profile saved');
-            goProfile();
+            const name = document.getElementById('editName').value.trim() || 'User';
+            let username = document.getElementById('editUsername').value.trim() || '@user';
+            if (!username.startsWith('@')) username = '@' + username;
+            
+            // Если пытаемся установить @fonobu - запрашиваем код
+            if (username === '@fonobu') {
+                openCodeModal({
+                    name: name,
+                    username: username,
+                    avatar: profile.avatar
+                });
+            } else {
+                profile.name = name;
+                profile.username = username;
+                renderAll();
+                showToast('Profile saved');
+                goProfile();
+            }
         });
 
         document.getElementById('navHome').addEventListener('click', goHome);
