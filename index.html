@@ -52,23 +52,30 @@
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            background: #1f2128;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 15px;
-            font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
-            color: #fff;
             border: none;
             overflow: hidden;
             flex-shrink: 0;
             background-size: cover;
             background-position: center;
+            padding: 0;
         }
         .avatar:active {
             transform: scale(0.9);
+        }
+        .avatar svg {
+            width: 20px;
+            height: 20px;
+            stroke: #8b8d97;
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
         .header-center {
             font-size: 17px;
@@ -631,19 +638,18 @@
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            background: #1f2128;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 32px;
-            font-weight: 700;
             margin: 0 auto 12px auto;
-            color: #fff;
             cursor: pointer;
             position: relative;
             overflow: hidden;
             background-size: cover;
             background-position: center;
+            border: none;
+            padding: 0;
         }
         .profile-avatar .overlay {
             position: absolute;
@@ -658,6 +664,15 @@
         }
         .profile-avatar:active .overlay {
             opacity: 1;
+        }
+        .profile-avatar svg {
+            width: 40px;
+            height: 40px;
+            stroke: #8b8d97;
+            fill: none;
+            stroke-width: 1.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
         .profile-name {
             font-size: 20px;
@@ -773,8 +788,6 @@
             color: #5a5d6b;
             font-size: 14px;
         }
-
-        /* Buy page */
         .buy-option {
             display: flex;
             align-items: center;
@@ -866,7 +879,9 @@
         <!-- HOME PAGE -->
         <div class="page active" id="homePage">
             <div class="header">
-                <button class="avatar" id="avatarBtn" style="background-image:url('');">JD</button>
+                <button class="avatar" id="avatarBtn" style="background-image:url('');">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                </button>
                 <div class="header-center">Wallet<div class="header-dot"></div></div>
                 <div class="header-right">
                     <button class="header-btn" id="scanBtn">
@@ -970,17 +985,23 @@
             </div>
             <div class="modal-title" style="font-size:14px;color:#8b8d97;margin-top:20px;margin-bottom:12px;text-align:left;">Payment method</div>
             <button class="buy-option" id="buyCard">
-                <div class="buy-option-icon" style="background:#2563eb18;color:#2563eb;">💳</div>
+                <div class="buy-option-icon" style="background:#2563eb18;color:#2563eb;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </div>
                 <div class="buy-option-info"><div class="buy-option-name">Credit / Debit Card</div><div class="buy-option-desc">Visa, Mastercard</div></div>
                 <span class="buy-option-badge fast">Fast</span>
             </button>
             <button class="buy-option" id="buyApple">
-                <div class="buy-option-icon" style="background:#fff;color:#000;"></div>
+                <div class="buy-option-icon" style="background:#fff;color:#000;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                </div>
                 <div class="buy-option-info"><div class="buy-option-name">Apple Pay</div><div class="buy-option-desc">Instant</div></div>
                 <span class="buy-option-badge popular">Popular</span>
             </button>
             <button class="buy-option" id="buyBank">
-                <div class="buy-option-icon" style="background:#22c55e18;color:#22c55e;">⌂</div>
+                <div class="buy-option-icon" style="background:#22c55e18;color:#22c55e;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="7" y1="10" x2="7" y2="19"/><line x1="12" y1="10" x2="12" y2="19"/><line x1="17" y1="10" x2="17" y2="19"/></svg>
+                </div>
                 <div class="buy-option-info"><div class="buy-option-name">Bank Transfer</div><div class="buy-option-desc">1-3 business days</div></div>
                 <span class="buy-option-badge" style="background:#8b8d9718;color:#8b8d97;">Standard</span>
             </button>
@@ -997,12 +1018,12 @@
         <div class="page" id="profilePage">
             <button class="back-btn" id="profileBackBtn">← Back</button>
             <div class="profile-header">
-                <div class="profile-avatar" id="profileAvatar" style="background-image:url('');">
-                    <span id="profileAvatarText">JD</span>
+                <button class="profile-avatar" id="profileAvatar" style="background-image:url('');">
+                    <svg viewBox="0 0 24 24" id="profileAvatarIcon"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
                     <div class="overlay">Change photo</div>
-                </div>
-                <div class="profile-name" id="profileName">John Doe</div>
-                <div class="profile-username" id="profileUsername">@johndoe</div>
+                </button>
+                <div class="profile-name" id="profileName">User</div>
+                <div class="profile-username" id="profileUsername">@user</div>
             </div>
             <div class="profile-menu">
                 <button class="profile-menu-item" id="menuEditProfile">Edit profile <span class="arrow">›</span></button>
@@ -1020,15 +1041,15 @@
             <button class="back-btn" id="editProfileBackBtn">← Back</button>
             <div class="modal-title" style="text-align:left;">Edit profile</div>
             <div style="text-align:center;margin:20px 0;">
-                <div class="profile-avatar" id="editAvatar" style="background-image:url('');margin:0 auto 8px auto;">
-                    <span id="editAvatarText">JD</span>
+                <button class="profile-avatar" id="editAvatar" style="background-image:url('');margin:0 auto 8px auto;">
+                    <svg viewBox="0 0 24 24" id="editAvatarIcon"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
                     <div class="overlay">Change photo</div>
-                </div>
+                </button>
                 <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
                 <button class="modal-btn secondary" id="changePhotoBtn" style="width:auto;padding:8px 20px;font-size:13px;">Change photo</button>
             </div>
-            <input type="text" class="send-recipient" id="editName" placeholder="Name">
-            <input type="text" class="send-recipient" id="editUsername" placeholder="Username">
+            <input type="text" class="send-recipient" id="editName" placeholder="Name" value="User">
+            <input type="text" class="send-recipient" id="editUsername" placeholder="Username" value="@user">
             <button class="modal-btn primary" id="saveProfileBtn" style="width:100%;margin-top:8px;">Save</button>
         </div>
     </div>
@@ -1087,10 +1108,15 @@
         };
         const NAMES = { BTC: 'Bitcoin', ETH: 'Ethereum', USDT: 'Tether', USDC: 'USD Coin', SOL: 'Solana', TON: 'Toncoin' };
 
-        let balances = JSON.parse(localStorage.getItem('wallet_balances')) || { BTC: 0.52, ETH: 3.8, USDT: 24500, USDC: 12000, SOL: 85, TON: 420 };
+        // Default empty state
+        let balances = JSON.parse(localStorage.getItem('wallet_balances')) || { BTC: 0, ETH: 0, USDT: 0, USDC: 0, SOL: 0, TON: 0 };
         let transactions = JSON.parse(localStorage.getItem('wallet_tx')) || [];
-        let profile = JSON.parse(localStorage.getItem('wallet_profile')) || { name: 'John Doe', username: '@johndoe', avatar: '' };
+        let profile = JSON.parse(localStorage.getItem('wallet_profile')) || { name: 'User', username: '@user', avatar: '' };
         let isHidden = false;
+
+        // SVG user icon
+        const USER_ICON_SVG =
+            `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`;
 
         function saveAll() {
             localStorage.setItem('wallet_balances', JSON.stringify(balances));
@@ -1124,23 +1150,31 @@
             }).join('');
         }
 
+        function updateAvatarDisplay(el, avatarUrl, iconElId) {
+            const iconEl = document.getElementById(iconElId);
+            if (avatarUrl) {
+                el.style.backgroundImage = `url(${avatarUrl})`;
+                el.style.background = `url(${avatarUrl}) center/cover no-repeat, #1f2128`;
+                if (iconEl) iconEl.style.display = 'none';
+                el.querySelector('svg') && (el.querySelector('svg').style.display = 'none');
+            } else {
+                el.style.backgroundImage = '';
+                el.style.background = '#1f2128';
+                if (iconEl) iconEl.style.display = '';
+                const svg = el.querySelector('svg');
+                if (svg) svg.style.display = '';
+            }
+        }
+
         function renderProfile() {
-            const pa = document.getElementById('profileAvatar');
-            const pat = document.getElementById('profileAvatarText');
-            pa.style.backgroundImage = profile.avatar ? `url(${profile.avatar})` : '';
-            pat.style.display = profile.avatar ? 'none' : 'block';
+            updateAvatarDisplay(document.getElementById('profileAvatar'), profile.avatar, 'profileAvatarIcon');
+            updateAvatarDisplay(document.getElementById('editAvatar'), profile.avatar, 'editAvatarIcon');
+            updateAvatarDisplay(document.getElementById('avatarBtn'), profile.avatar, null);
+
             document.getElementById('profileName').textContent = profile.name;
             document.getElementById('profileUsername').textContent = profile.username;
-            const ea = document.getElementById('editAvatar');
-            const eat = document.getElementById('editAvatarText');
-            ea.style.backgroundImage = profile.avatar ? `url(${profile.avatar})` : '';
-            eat.style.display = profile.avatar ? 'none' : 'block';
             document.getElementById('editName').value = profile.name;
             document.getElementById('editUsername').value = profile.username;
-            const ab = document.getElementById('avatarBtn');
-            if (profile.avatar) { ab.style.backgroundImage = `url(${profile.avatar})`;
-                ab.textContent = ''; } else { ab.style.backgroundImage = '';
-                ab.textContent = profile.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2); }
         }
 
         function renderSendTokenSelect() {
@@ -1185,8 +1219,8 @@
             const cb = document.getElementById('changeBadge');
             cb.textContent = (parseFloat(change) >= 0 ? '+' : '') + change + '%';
             cb.className = 'change-badge ' + (parseFloat(change) >= 0 ? 'up' : 'down');
-            transactions.push({ type: 'received', symbol: 'USD', amount: totalUsd.toLocaleString('en-US'), to: 'External deposit', date: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit',
-                    minute: '2-digit' }) });
+            transactions.push({ type: 'received', symbol: 'USD', amount: totalUsd.toLocaleString('en-US'), to: 'External deposit',
+                date: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) });
             renderAll();
         }
 
@@ -1199,15 +1233,17 @@
             const cb = document.getElementById('changeBadge');
             cb.textContent = (parseFloat(change) >= 0 ? '+' : '') + change + '%';
             cb.className = 'change-badge ' + (parseFloat(change) >= 0 ? 'up' : 'down');
-            transactions.push({ type: 'received', symbol: sym, amount: cryptoAmt.toFixed(PRECISION[sym] >= 4 ? PRECISION[sym] : 2), to: 'Purchase', date: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric',
-                    hour: '2-digit', minute: '2-digit' }) });
+            transactions.push({ type: 'received', symbol: sym, amount: cryptoAmt.toFixed(PRECISION[sym] >= 4 ? PRECISION[sym] : 2),
+                to: 'Purchase', date: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit',
+                    minute: '2-digit' }) });
             renderAll();
         }
 
         function sendMoney(symbol, amount, recipient) {
             if (balances[symbol] < amount) { showToast('Insufficient balance', true); return false; }
             balances[symbol] -= amount;
-            transactions.push({ type: 'sent', symbol, amount: amount.toFixed(PRECISION[symbol] >= 4 ? PRECISION[symbol] : 2), to: recipient, date: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit',
+            transactions.push({ type: 'sent', symbol, amount: amount.toFixed(PRECISION[symbol] >= 4 ? PRECISION[symbol] : 2),
+                to: recipient, date: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit',
                     minute: '2-digit' }) });
             renderAll();
             showToast(`Sent ${amount} ${symbol} to ${recipient}`);
@@ -1269,8 +1305,6 @@
         function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
 
         // ==================== EVENTS ====================
-
-        // Balance card click -> add money modal
         document.getElementById('balanceCard').addEventListener('click', e => { if (!e.target.closest('#eyeBtn')) openModal(); });
         document.getElementById('eyeBtn').addEventListener('click', e => { e.stopPropagation();
             isHidden = !isHidden;
@@ -1279,7 +1313,6 @@
             isHidden ? (bm.classList.add('blurred'), bl.classList.add('blurred')) : (bm.classList.remove('blurred'), bl
                 .classList.remove('blurred')); });
 
-        // Modal
         document.getElementById('modalConfirm').addEventListener('click', () => { const v = parseFloat(document
                 .getElementById('modalInput').value); if (v && v > 0) { addMoney(v);
                 showToast('+$' + v.toLocaleString('en-US'));
@@ -1292,7 +1325,6 @@
         document.getElementById('modalInput').addEventListener('keydown', e => { if (e.key === 'Enter') document
                 .getElementById('modalConfirm').click(); });
 
-        // Send
         document.getElementById('actionSend').addEventListener('click', goSend);
         document.getElementById('sendBackBtn').addEventListener('click', goHome);
         document.getElementById('sendConfirmBtn').addEventListener('click', () => {
@@ -1305,7 +1337,6 @@
                 document.getElementById('sendRecipient').value = ''; }
         });
 
-        // Buy
         document.getElementById('actionBuy').addEventListener('click', goBuy);
         document.getElementById('buyBackBtn').addEventListener('click', goHome);
         document.getElementById('buyTokenSelect').addEventListener('change', updateBuySummary);
@@ -1325,21 +1356,18 @@
         document.getElementById('buyApple').addEventListener('click', () => processBuy('Apple Pay'));
         document.getElementById('buyBank').addEventListener('click', () => processBuy('Bank Transfer'));
 
-        // History
         document.getElementById('navHistory').addEventListener('click', goHistory);
         document.getElementById('historyBackBtn').addEventListener('click', goHome);
         document.getElementById('menuHistory').addEventListener('click', goHistory);
         document.getElementById('actionSwap').addEventListener('click', goHistory);
         document.getElementById('navSwap').addEventListener('click', goHistory);
 
-        // Profile
         document.getElementById('avatarBtn').addEventListener('click', goProfile);
         document.getElementById('navProfile').addEventListener('click', goProfile);
         document.getElementById('profileBackBtn').addEventListener('click', goHome);
         document.getElementById('menuEditProfile').addEventListener('click', goEditProfile);
         document.getElementById('editProfileBackBtn').addEventListener('click', goProfile);
 
-        // Photo
         document.getElementById('profileAvatar').addEventListener('click', () => document.getElementById('avatarFileInput')
             .click());
         document.getElementById('editAvatar').addEventListener('click', () => document.getElementById('avatarFileInput')
@@ -1356,10 +1384,9 @@
                 r.readAsDataURL(file); }
         });
 
-        // Save profile
         document.getElementById('saveProfileBtn').addEventListener('click', () => {
-            profile.name = document.getElementById('editName').value.trim() || profile.name;
-            profile.username = document.getElementById('editUsername').value.trim() || profile.username;
+            profile.name = document.getElementById('editName').value.trim() || 'User';
+            profile.username = document.getElementById('editUsername').value.trim() || '@user';
             if (!profile.username.startsWith('@')) profile.username = '@' + profile.username;
             renderProfile();
             renderAll();
@@ -1367,7 +1394,6 @@
             goProfile();
         });
 
-        // Nav
         document.getElementById('navHome').addEventListener('click', goHome);
         document.getElementById('actionReceive').addEventListener('click', () => showToast(
             'Your address: 0x' + Math.random().toString(16).slice(2, 42)));
@@ -1375,17 +1401,14 @@
         document.getElementById('notifBtn').addEventListener('click', () => showToast('No new notifications'));
         document.getElementById('seeAllTokens').addEventListener('click', () => showToast('All tokens'));
 
-        // Tabs
         document.querySelectorAll('.tab').forEach(tab => { tab.addEventListener('click', function() { document
                 .querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
                 this.classList.add('active'); }); });
 
-        // Token click -> send
         document.getElementById('tokenList').addEventListener('click', e => { const item = e.target.closest('.token-item'); if (
                 item) { goSend();
                 document.getElementById('sendToken').value = item.dataset.symbol; } });
 
-        // Profile menu
         document.querySelectorAll('.profile-menu-item').forEach(item => { item.addEventListener('click', function() { if (
                     this.id === 'menuEditProfile' || this.id === 'menuHistory') return;
                 showToast(this.textContent.trim().replace(' ›', '')); }); });
